@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>REAAS — Real Estate Affiliations &amp; Attorney Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --ink:#231F20;
+    --ink-soft:#3A3633;
+    --burgundy:#5C1A1A;
+    --burgundy-deep:#451212;
+    --paper:#F4F2ED;
+    --paper-dim:#E9E5DA;
+    --brass:#8C7A4E;
+    --brass-light:#A8966B;
+    --white:#FFFFFF;
+    --text-muted:#6B6560;
+    --font-display:'Source Serif 4',Georgia,serif;
+    --font-body:'Inter',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono','Courier New',monospace;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.62;overflow-x:hidden;font-size:15.5px;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2.5rem;height:76px;display:flex;align-items:center;justify-content:space-between;background:rgba(244,242,237,0.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(35,31,32,.1);}
+  .nav-logo{display:flex;flex-direction:column;line-height:1;}
+  .nav-logo-primary{font-family:var(--font-display);font-size:1.45rem;font-weight:600;color:var(--ink);letter-spacing:.01em;}
+  .nav-logo-primary span{color:var(--burgundy);}
+  .nav-logo-sub{font-family:var(--font-mono);font-size:.52rem;color:var(--text-muted);letter-spacing:.14em;text-transform:uppercase;margin-top:3px;}
+  .nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center;}
+  .nav-links a{font-size:.8rem;font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:.01em;transition:color .2s;}
+  .nav-links a:hover{color:var(--burgundy);}
+  .nav-cta{background:var(--burgundy) !important;color:var(--white) !important;padding:.6rem 1.4rem !important;border-radius:2px;font-weight:600 !important;transition:background .2s !important;}
+  .nav-cta:hover{background:var(--burgundy-deep) !important;}
+  .nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .nav-hamburger span{display:block;width:22px;height:2px;background:var(--ink);}
+  .mobile-nav{display:none;position:fixed;top:76px;left:0;right:0;background:var(--paper);padding:1.5rem 2rem;flex-direction:column;gap:1.1rem;z-index:99;border-bottom:1px solid rgba(35,31,32,.1);}
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{font-size:.9rem;font-weight:500;color:var(--ink);text-decoration:none;padding:.4rem 0;border-bottom:1px solid rgba(35,31,32,.07);}
+
+  .hero{min-height:100vh;background:var(--paper);position:relative;display:flex;align-items:center;padding-top:76px;}
+  .hero-inner{max-width:1280px;margin:0 auto;padding:4rem 2.5rem;width:100%;display:grid;grid-template-columns:1.08fr .92fr;gap:4rem;align-items:center;}
+  .hero-eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--burgundy);margin-bottom:1.5rem;display:flex;align-items:center;gap:.7rem;font-weight:500;}
+  .hero-eyebrow::before{content:'';width:22px;height:1px;background:var(--burgundy);}
+  .hero-headline{font-family:var(--font-display);font-weight:600;font-size:clamp(2.3rem,4vw,3.5rem);line-height:1.14;color:var(--ink);margin-bottom:1.5rem;letter-spacing:-.01em;}
+  .hero-headline em{font-style:italic;font-weight:500;color:var(--burgundy);}
+  .hero-body{font-size:1.04rem;font-weight:300;color:var(--text-muted);line-height:1.7;max-width:480px;margin-bottom:2.1rem;}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{background:var(--burgundy);color:var(--white);padding:.85rem 1.8rem;font-size:.84rem;font-weight:600;text-decoration:none;border-radius:2px;transition:background .2s;display:inline-block;}
+  .btn-primary:hover{background:var(--burgundy-deep);}
+  .btn-ghost{background:transparent;color:var(--ink);padding:.85rem 1.8rem;font-size:.84rem;font-weight:600;text-decoration:none;border:1px solid var(--ink);border-radius:2px;transition:all .2s;display:inline-block;}
+  .btn-ghost:hover{background:var(--ink);color:var(--white);}
+
+  /* SIGNATURE: Matter File panel */
+  .matter-file{background:var(--white);border-radius:3px;box-shadow:0 24px 60px rgba(35,31,32,.1);border:1px solid rgba(35,31,32,.08);position:relative;}
+  .matter-tab{position:absolute;top:-14px;left:24px;background:var(--burgundy);color:var(--white);font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .9rem;border-radius:2px 2px 0 0;}
+  .matter-header{padding:2rem 1.8rem 1.2rem;border-bottom:1px solid rgba(35,31,32,.08);}
+  .matter-ref{font-family:var(--font-mono);font-size:.7rem;color:var(--text-muted);letter-spacing:.05em;margin-bottom:.5rem;}
+  .matter-title{font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--ink);margin-bottom:.3rem;}
+  .matter-sub{font-size:.8rem;color:var(--text-muted);}
+  .matter-body{padding:1.6rem 1.8rem;}
+  .matter-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;font-size:.84rem;gap:1rem;}
+  .matter-row:last-child{margin-bottom:0;}
+  .matter-row span:first-child{color:var(--text-muted);flex-shrink:0;}
+  .matter-row span:last-child{font-weight:600;color:var(--ink);text-align:right;}
+  .matter-badge{display:inline-block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;padding:.25rem .6rem;border-radius:2px;}
+  .matter-badge.complete{background:rgba(92,26,26,.08);color:var(--burgundy);border:1px solid rgba(92,26,26,.25);}
+  .matter-badge.cert{background:rgba(140,122,78,.12);color:var(--brass);border:1px solid rgba(140,122,78,.3);}
+  .matter-seal{display:flex;align-items:center;gap:.6rem;padding:1rem 1.8rem;background:var(--paper-dim);border-top:1px solid rgba(35,31,32,.08);font-family:var(--font-mono);font-size:.68rem;color:var(--brass);letter-spacing:.04em;}
+
+  .ticker-wrap{background:var(--ink);padding:.85rem 0;overflow:hidden;border-top:1px solid rgba(140,122,78,.3);}
+  .ticker-track{display:flex;gap:3rem;animation:ticker 30s linear infinite;white-space:nowrap;}
+  @keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+  .ticker-item{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:rgba(244,242,237,.6);display:flex;align-items:center;gap:.9rem;}
+  .ticker-dot{width:4px;height:4px;background:var(--brass);border-radius:50%;}
+
+  .section-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;}
+  .section-eyebrow{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;font-weight:500;}
+  .section-eyebrow::before{content:'';width:20px;height:1px;}
+  .section-title{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.16;margin-bottom:1.1rem;letter-spacing:-.01em;}
+  .section-lead{font-size:1rem;font-weight:300;line-height:1.7;max-width:600px;color:var(--text-muted);}
+
+  #risk{background:var(--paper);padding:6rem 0;}
+  #risk .section-eyebrow{color:var(--burgundy);}
+  #risk .section-eyebrow::before{background:var(--burgundy);}
+  #risk .section-title{color:var(--ink);}
+  .risk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:3rem;}
+  .risk-card{background:var(--white);border:1px solid rgba(35,31,32,.08);border-radius:3px;padding:1.8rem;}
+  .risk-card-head{display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem;}
+  .risk-num{font-family:var(--font-mono);font-size:.7rem;color:var(--burgundy);border:1px solid var(--burgundy);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0;}
+  .risk-title{font-size:.96rem;font-weight:600;color:var(--ink);}
+  .risk-desc{font-size:.86rem;color:var(--text-muted);line-height:1.55;}
+
+  #services{background:var(--ink);padding:6.5rem 0;color:var(--paper);}
+  #services .section-eyebrow{color:var(--brass-light);}
+  #services .section-eyebrow::before{background:var(--brass-light);}
+  #services .section-title{color:var(--white);}
+  #services .section-lead{color:rgba(244,242,237,.65);}
+  .service-track{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(244,242,237,.08);margin-top:3.2rem;border:1px solid rgba(244,242,237,.08);}
+  .service-block{background:#2A2627;padding:2rem 1.9rem;}
+  .service-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-light);margin-bottom:.9rem;}
+  .service-title{font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--white);margin-bottom:.7rem;}
+  .service-desc{font-size:.86rem;color:rgba(244,242,237,.6);line-height:1.6;}
+
+  #depth{background:var(--paper-dim);padding:6.5rem 0;}
+  #depth .section-eyebrow{color:var(--burgundy);}
+  #depth .section-eyebrow::before{background:var(--burgundy);}
+  .depth-list{margin-top:3rem;display:flex;flex-direction:column;gap:0;}
+  .depth-item{display:grid;grid-template-columns:280px 1fr;gap:2.5rem;padding:1.8rem 0;border-bottom:1px solid rgba(35,31,32,.1);}
+  .depth-item:first-child{border-top:1px solid rgba(35,31,32,.1);}
+  .depth-name{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--ink);}
+  .depth-tag{display:inline-block;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);margin-top:.5rem;}
+  .depth-desc{font-size:.9rem;color:var(--text-muted);line-height:1.65;}
+
+  #process{background:var(--paper);padding:6.5rem 0;}
+  #process .section-eyebrow{color:var(--burgundy);}
+  #process .section-eyebrow::before{background:var(--burgundy);}
+  .timeline{margin-top:3.2rem;position:relative;padding-left:2.2rem;border-left:2px solid rgba(35,31,32,.12);}
+  .timeline-item{position:relative;padding-bottom:2.3rem;}
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-dot{position:absolute;left:-2.2rem;top:2px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--burgundy);}
+  .timeline-item:last-child .timeline-dot{background:var(--burgundy);}
+  .timeline-stage{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.06em;text-transform:uppercase;color:var(--burgundy);margin-bottom:.4rem;}
+  .timeline-title{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:.4rem;}
+  .timeline-desc{font-size:.86rem;color:var(--text-muted);line-height:1.55;max-width:560px;}
+
+  #market{background:var(--ink);padding:6.5rem 0;color:var(--paper);}
+  #market .section-eyebrow{color:var(--brass-light);}
+  #market .section-eyebrow::before{background:var(--brass-light);}
+  #market .section-title{color:var(--white);}
+  .market-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(244,242,237,.1);margin-top:3rem;border:1px solid rgba(244,242,237,.1);}
+  .market-cell{background:#2A2627;padding:1.8rem;}
+  .market-val{font-family:var(--font-display);font-size:1.7rem;font-weight:600;color:var(--brass-light);margin-bottom:.5rem;}
+  .market-label{font-size:.8rem;color:rgba(244,242,237,.6);line-height:1.4;}
+  .market-disclosure{margin-top:2rem;padding:1.6rem 1.8rem;background:#2A2627;border-left:3px solid var(--brass);}
+  .market-disclosure p{font-size:.88rem;color:rgba(244,242,237,.75);line-height:1.6;margin-bottom:.7rem;}
+  .market-disclosure .source{font-size:.72rem;color:rgba(244,242,237,.4);font-style:italic;}
+
+  #contact{background:var(--burgundy);padding:6rem 0;color:var(--white);}
+  .contact-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center;}
+  #contact .section-eyebrow{color:rgba(255,255,255,.8);}
+  #contact .section-eyebrow::before{background:var(--white);}
+  #contact .section-title{color:var(--white);}
+  #contact .section-lead{color:rgba(255,255,255,.82);}
+  .contact-form{background:var(--white);border-radius:4px;padding:2rem;}
+  .form-field{margin-bottom:1rem;}
+  .form-field label{display:block;font-family:var(--font-mono);font-size:.63rem;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.4rem;}
+  .form-field input,.form-field select,.form-field textarea{width:100%;padding:.7rem .9rem;border:1px solid rgba(35,31,32,.15);border-radius:2px;font-family:var(--font-body);font-size:.86rem;color:var(--ink);background:var(--paper);}
+  .form-field textarea{resize:vertical;min-height:70px;}
+  .form-submit{width:100%;background:var(--ink);color:var(--white);border:none;padding:.85rem;font-size:.86rem;font-weight:600;border-radius:2px;cursor:pointer;margin-top:.4rem;transition:background .2s;}
+  .form-submit:hover{background:#000;}
+
+  footer{background:#1A1718;padding:2.2rem;}
+  .footer-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+  .footer-brand{font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--white);}
+  .footer-brand span{color:var(--burgundy-deep);color:#C97A7A;}
+  .footer-copy{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;color:rgba(244,242,237,.35);text-transform:uppercase;}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  @media(max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;}
+    .risk-grid{grid-template-columns:1fr;}
+    .service-track{grid-template-columns:1fr;}
+    .depth-item{grid-template-columns:1fr;gap:.6rem;}
+    .market-row{grid-template-columns:1fr 1fr;}
+    .contact-inner{grid-template-columns:1fr;}
+  }
+  @media(max-width:768px){
+    .nav-links{display:none;}
+    .nav-hamburger{display:flex;}
+    .hero-inner{padding:3rem 1.5rem;}
+    .market-row{grid-template-columns:1fr;}
+    .section-inner,.contact-inner{padding:0 1.5rem;}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}.reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-primary">RE<span>AAS</span></span>
+    <span class="nav-logo-sub">Real Estate Affiliations &amp; Attorney Services</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#risk">Risk Exposure</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#depth">Specialisations</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Open a Matter</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="document.getElementById('mnav').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav" id="mnav">
+  <a href="#risk">Risk Exposure</a>
+  <a href="#services">Services</a>
+  <a href="#depth">Specialisations</a>
+  <a href="#process">Process</a>
+  <a href="#contact">Open a Matter</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">For Attorneys &amp; Conveyancers</p>
+      <h1 class="hero-headline">Documentation your<br/>file can <em>defend</em></h1>
+      <p class="hero-body">REAAS produces the building line relaxations, demolition permits, as-built drawings, and rezoning documentation that conveyancing and estate matters require — with a full, auditable record behind every deliverable.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Open a Matter</a>
+        <a href="#services" class="btn-ghost">View Services</a>
+      </div>
+    </div>
+    <div class="matter-file reveal">
+      <div class="matter-tab">Active Matter</div>
+      <div class="matter-header">
+        <div class="matter-ref">FILE REF: REAAS-2026-0418</div>
+        <div class="matter-title">Transfer — Erf 1142, Houghton</div>
+        <div class="matter-sub">Instructing firm: Partner Conveyancing Attorneys</div>
+      </div>
+      <div class="matter-body">
+        <div class="matter-row"><span>Building line relaxation</span><span><span class="matter-badge complete">Granted</span></span></div>
+        <div class="matter-row"><span>As-built drawing set</span><span><span class="matter-badge complete">Certified</span></span></div>
+        <div class="matter-row"><span>Outstanding contraventions</span><span><span class="matter-badge complete">Cleared</span></span></div>
+        <div class="matter-row"><span>Transfer Risk Certificate</span><span><span class="matter-badge cert">Issued</span></span></div>
+      </div>
+      <div class="matter-seal">◆ Full audit trail available for this matter</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span>Building Line Relaxations</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Demolition Permits</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>As-Built Drawings</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Rezoning Applications</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Transfer Risk Certificates</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Deceased Estate Compliance</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Contravention Resolution</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Building Line Relaxations</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Demolition Permits</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>As-Built Drawings</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Rezoning Applications</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Transfer Risk Certificates</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Deceased Estate Compliance</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Contravention Resolution</span>
+  </div>
+</div>
+
+<section id="risk">
+  <div class="section-inner reveal">
+    <p class="section-eyebrow">Why this matters to your practice</p>
+    <h2 class="section-title">Compliance gaps become<br/>your professional exposure</h2>
+    <p class="section-lead">When a building line violation or unauthorised structure surfaces after registration, the question your client — and potentially the Fidelity Fund — asks first is what due diligence was done before transfer.</p>
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-card-head"><div class="risk-num">1</div><div class="risk-title">Undisclosed non-compliance</div></div>
+        <div class="risk-desc">A structure or land use that doesn't match the municipal record can expose your firm to a claim if it surfaces post-transfer and wasn't disclosed.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-card-head"><div class="risk-num">2</div><div class="risk-title">Deeds Office timeline pressure</div></div>
+        <div class="risk-desc">Resolving a compliance issue against a lodgement deadline, without a documented, defensible process behind the resolution.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-card-head"><div class="risk-num">3</div><div class="risk-title">Deceased estate complications</div></div>
+        <div class="risk-desc">Executors discovering unauthorised alterations or outstanding contraventions during estate administration, with no clear paper trail.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-card-head"><div class="risk-num">4</div><div class="risk-title">No independent record</div></div>
+        <div class="risk-desc">Relying on a client's or agent's word about a property's compliance status, with nothing independently documented for your file.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner reveal">
+    <p class="section-eyebrow">What we produce</p>
+    <h2 class="section-title">Built-environment documentation,<br/>structured for your file</h2>
+    <p class="section-lead">Every deliverable is produced to be filed, disclosed, and relied upon — not just to resolve an issue.</p>
+    <div class="service-track">
+      <div class="service-block">
+        <div class="service-label">Permits &amp; Relaxations</div>
+        <div class="service-title">Building Line Relaxations</div>
+        <div class="service-desc">Permit applications for structures encroaching on building lines, prepared with full supporting documentation for municipal submission.</div>
+      </div>
+      <div class="service-block">
+        <div class="service-label">Permits &amp; Relaxations</div>
+        <div class="service-title">Demolition Permits</div>
+        <div class="service-desc">Permit applications tied to a transfer, estate matter, or redevelopment, with the documentation your conveyancing process requires.</div>
+      </div>
+      <div class="service-block">
+        <div class="service-label">Documentation</div>
+        <div class="service-title">As-Built Drawings</div>
+        <div class="service-desc">Independently produced drawing sets reflecting actual built condition — suitable for disclosure, deeds, and your due diligence file.</div>
+      </div>
+      <div class="service-block">
+        <div class="service-label">Land Use</div>
+        <div class="service-title">Rezoning Applications</div>
+        <div class="service-desc">Full rezoning application packages where current zoning doesn't match the property's actual or intended use.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="depth">
+  <div class="section-inner reveal">
+    <p class="section-eyebrow">Specialised for legal practice</p>
+    <h2 class="section-title">Where REAAS goes deeper</h2>
+    <div class="depth-list">
+      <div class="depth-item">
+        <div><div class="depth-name">Transfer Risk Certificate</div><span class="depth-tag">Signature deliverable</span></div>
+        <div class="depth-desc">A structured, attorney-facing report covering building line status, permit history, as-built compliance, and outstanding contraventions — formatted for filing and disclosure, not for marketing a listing.</div>
+      </div>
+      <div class="depth-item">
+        <div><div class="depth-name">Conveyancing-stage turnaround</div><span class="depth-tag">Process-aligned SLA</span></div>
+        <div class="depth-desc">Turnaround commitments mapped to your actual process stages — offer to purchase, bond approval, lodgement, registration — not a generic delivery date disconnected from your deadline.</div>
+      </div>
+      <div class="depth-item">
+        <div><div class="depth-name">Deceased estates &amp; distressed transfers</div><span class="depth-tag">Executor-instructed work</span></div>
+        <div class="depth-desc">Compliance resolution and as-built documentation instructed directly by executors or trustees, with a paper trail suited to estate administration scrutiny.</div>
+      </div>
+      <div class="depth-item">
+        <div><div class="depth-name">Full audit trail, on request</div><span class="depth-tag">Evidentiary record</span></div>
+        <div class="depth-desc">Every matter carries a complete record of what was produced, when, against which standard — available to you if a matter is ever questioned.</div>
+      </div>
+      <div class="depth-item">
+        <div><div class="depth-name">Firm panel arrangements</div><span class="depth-tag">Standing instruction</span></div>
+        <div class="depth-desc">Standing arrangements for firms that handle this work routinely, with consistent turnaround and reporting across every instructing attorney at the firm.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-inner reveal">
+    <p class="section-eyebrow">How a matter proceeds</p>
+    <h2 class="section-title">From instruction to<br/>certified record</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-stage">Instruction</div>
+        <div class="timeline-title">You open a matter</div>
+        <div class="timeline-desc">Submit the property, the specific issue, and your governing deadline — offer to purchase, lodgement date, or estate timeline.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-stage">Assessment</div>
+        <div class="timeline-title">We scope the resolution path</div>
+        <div class="timeline-desc">A clear resolution plan, timeline, and fee estimate aligned to your conveyancing or estate deadline — confirmed before work begins.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-stage">Production</div>
+        <div class="timeline-title">Documentation is produced</div>
+        <div class="timeline-desc">Drawings, permits, or applications are produced and submitted, with progress visible to you throughout — not just on completion.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-stage">Certification</div>
+        <div class="timeline-title">Your file receives the record</div>
+        <div class="timeline-desc">Final documentation, and a Transfer Risk Certificate where applicable, delivered in a form ready for your file and, where needed, disclosure.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="section-inner reveal">
+    <p class="section-eyebrow">The compliance landscape</p>
+    <h2 class="section-title">A growing area of<br/>conveyancing risk</h2>
+    <div class="market-row">
+      <div class="market-cell"><div class="market-val">R90–100bn</div><div class="market-label">Estimated annual value of building plans passed nationally across all building types (2024/25)</div></div>
+      <div class="market-cell"><div class="market-val">250–280K</div><div class="market-label">Residential property transfers registered annually in recent years</div></div>
+      <div class="market-cell"><div class="market-val">↑ Rising</div><div class="market-label">Municipal enforcement activity nationally, including Gauteng, Western Cape, and KwaZulu-Natal</div></div>
+      <div class="market-cell"><div class="market-val">38%+</div><div class="market-label">Non-compliance found in at least one localised municipal property survey</div></div>
+    </div>
+    <div class="market-disclosure">
+      <p>There is no single published national figure for what proportion of conveyancing matters involve a compliance issue. What is documented: municipalities are auditing more aggressively than ever, enforcement cycles are penalising hundreds of properties at a time, and localised surveys have found non-compliance well above one in three properties surveyed.</p>
+      <p>For a conveyancing practice, that translates to a real and rising probability that any given file will require this kind of resolution before registration can proceed cleanly.</p>
+      <div class="source">Figures drawn from STATSSA building statistics, Lightstone/Deeds Office data, and reported municipal enforcement activity. Sources available on request.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Open a matter</p>
+      <h2 class="section-title">Instruct REAAS on<br/>your next matter</h2>
+      <p class="section-lead">Tell us about the property and the issue. We respond within one business day with a scoped timeline aligned to your deadline.</p>
+    </div>
+    <form class="contact-form reveal" onsubmit="event.preventDefault();this.querySelector('.form-submit').textContent='Instruction Received ✓';">
+      <div class="form-field"><label>Your Name</label><input type="text" placeholder="Full name" /></div>
+      <div class="form-field"><label>Firm</label><input type="text" placeholder="Firm name" /></div>
+      <div class="form-field"><label>Email</label><input type="email" placeholder="you@firm.co.za" /></div>
+      <div class="form-field"><label>Matter Type</label>
+        <select><option value="" disabled selected>Select a matter type</option><option>Conveyancing — compliance issue identified</option><option>Conveyancing — pre-transfer due diligence</option><option>Deceased estate</option><option>Rezoning / land use matter</option><option>Other / not sure</option></select>
+      </div>
+      <div class="form-field"><label>Governing deadline (if any)</label><input type="text" placeholder="e.g. lodgement date" /></div>
+      <button type="submit" class="form-submit">Open a Matter</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">RE<span>AAS</span></div>
+    <p class="footer-copy">© 2026 REAAS · A BESBPO Group Brand · South Africa</p>
+  </div>
+</footer>
+
+<script>
+  const reveals=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);obs.unobserve(e.target);}})},{threshold:.1});
+  reveals.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
